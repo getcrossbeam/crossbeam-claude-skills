@@ -1,7 +1,7 @@
 # Evals
 
-Each skill carries its own suite at `skills/<skill>/evals/evals.json`. There are 26 cases
-across the 10 skills.
+Each skill carries its own suite at `skills/<skill>/evals/evals.json`. There are 29 cases
+across the 11 skills.
 
 ```bash
 python3 evals/run.py validate                 # check every suite, exit 1 on error

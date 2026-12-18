@@ -54,6 +54,12 @@ and executes. You describe the task in plain language and the saved playbook fir
 | [ELG Advisor](skills/elg-advisor/SKILL.md) | Gives actionable ecosystem-led growth (ELG) and partner strategy recommendations, built on frameworks developed at Crossbeam. No account required. |
 | [Partner Pitch Builder](skills/partner-pitch-builder/SKILL.md) | Extracts and organizes your "why partner with us" value into a structured inventory, mapped to partner types, partner-side personas, and recruitment channels. |
 
+### Deal execution (Pace)
+
+| Skill | What it does |
+|---|---|
+| [MEDDPICC Filler](skills/meddpicc-filler/SKILL.md) | Estimates the MEDDPICC of an open deal from its calls and emails in [Pace](https://www.pacehq.ai/): one short, sourced value per field, empty when unsure, with a quote behind every change. Proposes values; never writes to the CRM. |
+
 ### Developer & integration
 
 | Skill | What it does |
@@ -62,7 +68,7 @@ and executes. You describe the task in plain language and the saved playbook fir
 
 ## Install in Claude Code
 
-This repo is also a Claude Code plugin, so Claude Code users can install all ten skills at once instead of downloading them individually. In Claude Code, run:
+This repo is also a Claude Code plugin, so Claude Code users can install all eleven skills at once instead of downloading them individually. In Claude Code, run:
 
 ```
 /plugin marketplace add getcrossbeam/crossbeam-claude-skills
@@ -71,7 +77,7 @@ This repo is also a Claude Code plugin, so Claude Code users can install all ten
 
 Restart Claude Code, and the skills become available in every session — Claude picks the right one automatically based on what you ask. Use `/plugin` to browse or disable individual skills, and `claude plugin update crossbeam-skills` to pull the latest version.
 
-Five of the skills (Co-Sell Copilot, Ecosystem Prospecting, Account Brief, Pipeline Prioritization, and Partner Alignment Outreach) read live partner data and need the [Crossbeam MCP server](https://help.crossbeam.com/en/articles/12601327-crossbeam-mcp-server-limited-availability) connected and authenticated. The plugin does not bundle it — connect it separately, and the skills will tell you if it's missing. The other five (ELG Advisor, Outreach Writer, LinkedIn Contact Search, Partner Pitch Builder, API Guide) are self-contained and work with no connector at all.
+Five of the skills (Co-Sell Copilot, Ecosystem Prospecting, Account Brief, Pipeline Prioritization, and Partner Alignment Outreach) read live partner data and need the [Crossbeam MCP server](https://help.crossbeam.com/en/articles/12601327-crossbeam-mcp-server-limited-availability) connected and authenticated. The plugin does not bundle it — connect it separately, and the skills will tell you if it's missing. The other five (ELG Advisor, Outreach Writer, LinkedIn Contact Search, Partner Pitch Builder, API Guide) are self-contained and work with no connector at all. MEDDPICC Filler reads calls and emails from the [Pace MCP server](https://www.pacehq.ai/mcp), or from transcripts you paste in.
 
 ## Using a skill
 
@@ -83,6 +89,8 @@ Each skill lives in its own folder under [`skills/`](skills/) as Markdown, so yo
    **Five skills will not run until you configure them.** Co-Sell Copilot, Ecosystem Prospecting, Account Brief, Pipeline Prioritization, and Partner Alignment Outreach each open with a Configuration block of `[fill in — …]` placeholders: where your account or deal list comes from, your ICP, your exclusions, your product name. Until you fill those in, these skills are designed to stop and ask rather than guess at a source — that is correct behavior, not a bug, but it does mean an unconfigured install looks like it is refusing to work. Fill in the Configuration block before sharing a skill with your team.
 
    The other five (ELG Advisor, Outreach Writer, LinkedIn Contact Search, Partner Pitch Builder, API Guide) need no configuration and work as installed.
+
+   MEDDPICC Filler runs before you configure it, but leaves Use case and Key features empty until you fill in your own categories and features, and works best once you name your company and email domain in its Context section.
 3. Upload the skill following the instructions in your tools support docs
    -  [Claude's support docs](https://support.claude.ai/en/articles/10065836-using-skills-in-claude).
    -  [ChatGPT's support docs](https://help.openai.com/en/articles/20001066-skills-in-chatgpt).
@@ -94,7 +102,7 @@ For details on connecting Crossbeam to Claude, review our [help documentation he
 
 ## Evals
 
-Every skill carries a test suite at `skills/<skill>/evals/evals.json` — 26 cases covering the
+Every skill carries a test suite at `skills/<skill>/evals/evals.json` — 29 cases covering the
 main path each skill promises, the guardrails it commits to, and regression tests for defects
 we've already fixed.
 
