@@ -61,7 +61,7 @@ across deals. Until you set them, the skill leaves those two fields empty.
 To fill the fields after every call, with a dry run first and a history of every change, use the
 n8n workflow built on this skill: it finds new calls in Salesforce, gathers the deal from Pace,
 applies this skill with Claude and writes only the fields that changed. Find it on
-[n8n](https://n8n.io/creators/mfaurie/) once published.
+[n8n](https://n8n.io/creators/mfaurie/).
 
 ## Defaults (all adjustable)
 
